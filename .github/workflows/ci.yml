@@ -22,7 +22,13 @@ jobs:
           pip install -r requirements-serve.txt
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install "pytest>=8.0" "httpx>=0.27"
-
+          
+      - name: Extract src folder
+        run: |
+          mkdir -p src
+          unzip -o -j src.zip 'content/ticketrouter/src/*.py' -d src
+          test -f src/features.py
+          
       - name: Compile
         run: python -m compileall -q app src
 
